@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Anniversary, Sameer! 🥹❤️</title>
+<style>
+  /* Basic resets and styles */
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #111;
+    color: #eee;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    padding: 20px;
+  }
+  #container {
+    max-width: 480px;
+    width: 100%;
+    background: #222;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 0 20px #ff407d;
+    position: relative;
+    overflow: hidden;
+  }
+  input[type="date"] {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    margin-bottom: 15px;
+  }
+  button {
+    background: #ff407d;
+    border: none;
+    padding: 12px 20px;
+    font-size: 18px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #ff1e5b;
+  }
+  .hidden {
+    display: none;
+  }
+  .slide-in-left {
+    animation: slideInLeft 1s forwards;
+  }
+  .slide-in-right {
+    animation: slideInRight 1s forwards;
+  }
+  .slide-in-bottom {
+    animation: slideInBottom 1s forwards;
+  }
+  @keyframes slideInLeft {
+    0% {opacity:0; transform: translateX(-100%);}
+    100% {opacity:1; transform: translateX(0);}
+  }
+  @keyframes slideInRight {
+    0% {opacity:0; transform: translateX(100%);}
+    100% {opacity:1; transform: translateX(0);}
+  }
+  @keyframes slideInBottom {
+    0% {opacity:0; transform: translateY(100%);}
+    100% {opacity:1; transform: translateY(0);}
+  }
+  .fade-in {
+    animation: fadeIn 2s forwards;
+  }
+  @keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+  }
+  #hearts-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    color: #ff407d;
+    animation: floatUp 6s linear forwards;
+    opacity: 0.8;
+  }
+  @keyframes floatUp {
+    0% {transform: translateY(100vh) scale(0.8); opacity: 0.8;}
+    100% {transform: translateY(-50px) scale(1.2); opacity: 0;}
+  }
+  #celebration-emojis {
+    text-align: center;
+    font-size: 40px;
+    margin: 15px 0;
+    min-height: 50px;
+  }
+  .bold-center {
+    font-weight: 700;
+    font-size: 24px;
+    text-align: center;
+    margin: 15px 0 10px 0;
+    color: #ff6699;
+    text-shadow: 0 0 10px #ff6699;
+    animation: glowPulse 2s infinite alternate;
+  }
+  @keyframes glowPulse {
+    0% {text-shadow: 0 0 5px #ff6699;}
+    100% {text-shadow: 0 0 20px #ff6699;}
+  }
+  #romantic-paragraph {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-top: 15px;
+    min-height: 150px;
+    white-space: pre-wrap;
+  }
+  #poem-container {
+    margin-top: 20px;
+    font-size: 18px;
+    font-style: italic;
+    color: #ffa6c9;
+    min-height: 130px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Rose & heart floating in poem */
+  .floating-emoji {
+    position: fixed;
+    font-size: 25px;
+    pointer-events: none;
+    user-select: none;
+    animation: floatUpSlow 8s linear forwards;
+    opacity: 0.9;
+  }
+  @keyframes floatUpSlow {
+    0% {transform: translateY(100vh) scale(0.8); opacity: 0.9;}
+    100% {transform: translateY(-60px) scale(1.2); opacity: 0;}
+  }
+  #ready-question {
+    margin-top: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+  }
+  #ready-buttons {
+    margin-top: 10px;
+    text-align: center;
+  }
+  #letter-box {
+    margin-top: 20px;
+    background: #fff0f6;
+    border: 2px solid #ff6699;
+    border-radius: 12px;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #800040;
+    min-height: 80px;
+    font-size: 17px;
+    box-shadow: 0 0 15px #ff6699;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: pre-wrap;
+  }
+  #final-thanks {
+    margin-top: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    color: #ff1e5b;
+    text-shadow: 0 0 10px #ff1e5b;
+    opacity: 0;
+    animation: fadeIn 3s forwards;
+  }
+</style>
+</head>
+<body>
+<div id="hearts-container"></div>
+
+<div id="container">
+  <h2 style="text-align:center; margin-bottom: 20px;">Enter Our Anniversary Date to Unlock Your Surprise ❤️</h2>
+  <input type="date" id="date-input" placeholder="Enter Date (YYYY-MM-DD)" />
+  <button id="unlock-btn">Unlock Surprise</button>
+
+  <div id="intro-lines" class="hidden">
+    <p class="slide-in-left">Hey… you unlocked my heart 🥹❤️🫂</p>
+    <p class="slide-in-right">Today is a very special day for us…</p>
+    <p class="slide-in-bottom">Because today marks another chapter of us… together ❤️</p>
+  </div>
+
+  <div id="question" class="hidden" style="text-align:center; margin-top: 20px;">
+    <p>Are you ready for this little surprise, my love? 🥹❤️</p>
+    <button id="yes-btn">Yes</button>
+    <button id="no-btn">No</button>
+  </div>
+
+  <div id="no-response" class="hidden" style="text-align:center; margin-top: 15px; color:#ff6699; font-weight: 600;">
+    <p>It’s okay, mero puku, take your time 🥺❤️ I’m always here with you 🫂</p>
+  </div>
+
+  <div id="yes-response" class="hidden" style="text-align:center; margin-top: 15px; font-weight: 600; color:#ff407d;">
+    <p>I'm so excited for this too! 😝🤭 You make me so happy, mero puku! 🥰❤️</p>
+  </div>
+
+  <div id="happy-anniversary" class="hidden bold-center">Happy Anniversary, my love! ❤️</div>
+
+  <div id="celebration-emojis" class="hidden"></div>
+
+  <div id="romantic-paragraph" class="hidden"></div>
+
+  <div id="poem-container" class="hidden"></div>
+
+  <div id="ready-question" class="hidden">
+    <p>I think you liked it, sanu 🥹❤️</p>
+    <p>So, are you ready to move forward with me? More fun, love, silly fights, and even tears… together?</p>
+    <div id="ready-buttons">
+      <button id="ready-yes-btn">Yes</button>
+      <button id="ready-no-btn">No</button>
+    </div>
+  </div>
+
+  <div id="letter-box" class="hidden"></div>
+
+  <div id="final-thanks" class="hidden">Thank you for coming into my life and teaching me what love truly is. 🥹❤️</div>
+</div>
+
+<audio id="background-music" src="music.mp3" preload="auto"></audio>
+
+<script>
+  const unlockBtn = document.getElementById('unlock-btn');
+  const dateInput = document.getElementById('date-input');
+  const introLines = document.getElementById('intro-lines');
+  const question = document.getElementById('question');
+  const yesBtn = document.getElementById('yes-btn');
+  const noBtn = document.getElementById('no-btn');
+  const noResponse = document.getElementById('no-response');
+  const yesResponse = document.getElementById('yes-response');
+  const happyAnniversary = document.getElementById('happy-anniversary');
+  const celebrationEmojis = document.getElementById('celebration-emojis');
+  const romanticParagraph = document.getElementById('romantic-paragraph');
+  const poemContainer = document.getElementById('poem-container');
+  const readyQuestion = document.getElementById('ready-question');
+  const readyButtons = document.getElementById('ready-buttons');
+  const readyYesBtn = document.getElementById('ready-yes-btn');
+  const readyNoBtn = document.getElementById('ready-no-btn');
+  const letterBox = document.getElementById('letter-box');
+  const finalThanks = document.getElementById('final-thanks');
+  const music = document.getElementById('background-music');
+  const heartsContainer = document.getElementById('hearts-container');
+
+  // Hearts floating function
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = 15 + Math.random() * 20 + 'px';
+    heart.textContent = '❤️';
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heartsContainer.removeChild(heart), 6000);
+  }
+
+  // Floating roses and hearts for poem
+  function createFloatingEmoji() {
+    const emojis = ['🌹', '❤️'];
+    const emoji = document.createElement('div');
+    emoji.classList.add('floating-emoji');
+    emoji.style.left = Math.random() * window.innerWidth + 'px';
+    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    document.body.appendChild(emoji);
+    setTimeout(() => document.body.removeChild(emoji), 8000);
+  }
+
+  // Typing effect function
+  async function typeText(element, text, delay = 50) {
+    element.textContent = '';
+    for (let i = 0; i < text.length; i++) {
+      element.textContent += text.charAt(i);
+      await new Promise(res => setTimeout(res, delay));
+    }
+  }
+
+  // Celebration emojis one by one animation
+  async function showCelebrationEmojis() {
+    celebrationEmojis.classList.remove('hidden');
+    const emojis = ['❤️', '😘', '🫂', '🎊', '🎉', '🥳', '🍻'];
+    celebrationEmojis.textContent = '';
+    for (const e of emojis) {
+      celebrationEmojis.textContent = e;
+      await new Promise(res => setTimeout(res, 1000));
+    }
+  }
+
+  // Romantic paragraph text
+  const romanticText = `Sameer,
+We’ve completed 730 days together, and now we are stepping into our third — with so many more years to come. I want you to know how much you truly mean to me. You’re my biggest support, my comfort, my happiness.
+
+I’m sorry for all the times I overthink and say negative things. Please don’t take those words to heart, because deep down, my love for you is endless and real. Sometimes my mind gets heavy, but you’re the only one I want beside me through it all.
+
+Even though distance might come between us, please don’t ever let me worry alone. If anything happens, talk to me, explain, and never leave me with a heavy heart or restless sleep. We’re in this together.
+
+Please keep studying hard and chasing your dreams — because our future depends on us both. I promise we will fight every challenge side by side, with love and strength.
+
+We will never let a third person come between us. You are my forever, my puku, my sanu — and I will always be yours.
+
+No matter what life throws at us, we will face it together, hand in hand, heart to heart. I love you more than words can say. 🥺❤️🫂`;
+
+  // Nepali poem text
+  const nepaliPoem = `मेरो मुटु तिमीलाई मात्र समर्पित छ,  
+तिमी बिना यो संसार सुनसान लाग्छ।  
+हाम्रो दूरीले कहिल्यै दूरी बनाउन सक्दैन,  
+म तिमीलाई सधैं नजिकै राख्न चाहन्छु।  
+
+तिमीले दिएको मायाले मेरो जीवन रंगीन बनायो,  
+तिमी मेरो साथ छौ भने म डराउँदिन कुनै कुरा।  
+सपना हाम्रो सँगै पुरा गर्नेछौं हामी,  
+जीवनको हरेक चुनौतीलाई सँगै पार गर्नेछौं।  
+
+मेरो जीवन तिमी बिना अधूरो छ,  
+म तिमीलाई आज भन्दा बढी भोलि माया गर्छु।  
+सधैं सँगै रहने वाचा गर्छु म तिमीलाई,  
+मेरो प्रिये, मेरो पुकु, मेरो सानू — सधैं तिम्रो।`;
+
+  // Sweet letter text
+  const sweetLetter = `No matter what happens, I will always stand by your side. Together, we’ll turn every moment into a beautiful memory. I love you endlessly, mero sanu. 🥺❤️`;
+
+  // Helper: sleep
+  function sleep(ms) {
+    return new Promise(res => setTimeout(res, ms));
+  }
+
+  // Start hearts floating continuously every 700ms after unlock
+  let heartsInterval;
+
+  unlockBtn.addEventListener('click', async () => {
+    if (dateInput.value === '2024-01-14') {
+      // Hide input and unlock button
+      dateInput.disabled = true;
+      unlockBtn.disabled = true;
+      // Play music
+      music.play();
+      // Show intro lines with animations
+      introLines.classList.remove('hidden');
+      heartsInterval = setInterval(createHeart, 700);
+
+      // Wait for animation before showing question
+      await sleep(3500);
+      question.classList.remove('hidden');
+    } else {
+      alert('Wrong date! Try again 😊');
+    }
+  });
+
+  noBtn.addEventListener('click', () => {
+    question.classList.add('hidden');
+    noResponse.classList.remove('hidden');
+  });
+
+  yesBtn.addEventListener('click', async () => {
+    question.classList.add('hidden');
+    yesResponse.classList.remove('hidden');
+
+    await sleep(2500);
+    yesResponse.classList.add('hidden');
+    happyAnniversary.classList.remove('hidden');
+
+    // Show celebration emojis one by one
+    await showCelebrationEmojis();
+
+    // Type romantic paragraph
+    romanticParagraph.classList.remove('hidden');
+    await typeText(romanticParagraph, romanticText, 35);
+
+    // Show poem container
+    poemContainer.classList.remove('hidden');
+
+    // Start floating emojis during poem
+    let floatingInterval = setInterval(createFloatingEmoji, 900);
+
+    await sleep(1000);
+
+    // Type Nepali poem
+    await typeText(poemContainer, nepaliPoem, 50);
+
+    clearInterval(floatingInterval);
+
+    // Show ready question
+    readyQuestion.classList.remove('hidden');
+  });
+
+  readyNoBtn.addEventListener('click', () => {
+    alert('Take your time, mero puku ❤️ I’ll always be here.');
+  });
+
+  readyYesBtn.addEventListener('click', async () => {
+    readyQuestion.classList.add('hidden');
+    letterBox.classList.remove('hidden');
+
+    // Type sweet letter inside letter box
+    await typeText(letterBox, sweetLetter, 50);
+
+    // After letter finishes, show final thanks
+    await sleep(3000);
+    finalThanks.classList.remove('hidden');
+  });
+</script>
+</body>
+</html>
